@@ -1,0 +1,43 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}}
+\fs24
+\b Informe Práctico – Simulador de Máquina de Turing\b0\par
+\par
+\ul Curso:\ulnone\~Teoría de la Computación (Compiladores)\par
+\ul Estudiante:\ulnone\~Oscar Fonseca\par
+\ul Fecha:\ulnone\~\par
+\par
+\b 1. Objetivo\b0\par
+Desarrollar un simulador interactivo por consola que permita definir una Máquina de Turing mediante una especificación formal en JSON, ejecutarla sobre una cadena de entrada, visualizar su funcionamiento paso a paso y determinar aceptación o rechazo.\par
+\par
+\b 2. Definición formal\b0\par
+La máquina se define como M=(Q,\u931? ,\u915? ,\u948? , q\_0, B, F). En el archivo JSON se listan estados, alfabetos, símbolo en blanco, estado inicial, estados de aceptación/rechazo y la tabla de transiciones.\par
+\par
+\b 3. Implementación\b0\par
+- \b Tape\b0: cinta dinámica con cabezal y símbolo en blanco.\par
+- \b TransitionFunction\b0: tabla (estado, símbolo) \u2192 (estado', símbolo', movimiento).\par
+- \b TuringMachine\b0: ciclo de ejecución, historial y modos auto/paso-a-paso.\par
+\par
+\b 4. Ejecución\b0\par
+Auto:\par
+\pard\li480\sa60\sl240\slmult1\par
+python main.py --config configs/mt\_0n1n.json --input 0011 --mode auto\par
+\pard\sa60\sl240\slmult1\par
+Paso-a-paso:\par
+\pard\li480\sa60\sl240\slmult1\par
+python main.py --config configs/mt\_0n1n.json --input 0011 --mode step\par
+\pard\sa60\sl240\slmult1\par
+\par
+\b 5. Evidencias fotográficas (pegar capturas)\b0\par
+{\i Foto 1:} VS Code mostrando archivos del proyecto (main.py, turing\_machine.py, tape.py, transition.py).\par
+{\i Foto 2:} Fragmento del JSON \i configs/mt\_0n1n.json\i0 con algunas transiciones.\par
+{\i Foto 3:} Terminal ejecutando en modo paso-a-paso (con el cursor/caret en la cinta).\par
+{\i Foto 4:} Resultado final "ACEPTADA" para la entrada "0011".\par
+{\i Foto 5:} Carpeta \i tests\i0 con \i test\_tm.py\i0.\par
+\par
+\b 6. Discusión breve\b0\par
+La MT de 0^n1^n marca cada 0 encontrado con X, busca el 1 correspondiente para marcarlo con Y y vuelve al inicio. Si aparecen 1s antes de emparejar un 0 o se llega al blanco sin hallar el 1, la máquina rechaza. Si al final sólo quedan X e Y, acepta.\par
+\par
+\b 7. Conclusiones\b0\par
+El simulador refleja la definición formal de MT y permite observar su ejecución paso a paso. Se incluyen dos configuraciones: 0^n1^n y "igual número de 0 y 1".\par
+}
